@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>درجات الأعمال لمقرر هندسة البرمجيات</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--muted:#6b7385;--pri:#1f5fbf;--line:#e3e7ef}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;-webkit-user-select:none;user-select:none}
+  .wrap{width:100%;max-width:520px}
+  h1{font-size:1.45rem;text-align:center;margin:0 0 6px}
+  .sub{text-align:center;color:var(--muted);margin:0 0 24px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+  label{display:block;font-weight:600;margin-bottom:8px}
+  .row{display:flex;gap:10px}
+  input{flex:1;font-size:1.1rem;padding:12px 14px;border:1px solid var(--line);border-radius:10px;direction:ltr;text-align:center;letter-spacing:1px;-webkit-user-select:text;user-select:text}
+  input:focus{outline:2px solid var(--pri);border-color:transparent}
+  button{font-size:1rem;padding:12px 20px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{color:#b42318;margin-top:14px;text-align:center;min-height:1.2em}
+  #res{display:none;margin-top:20px}
+  .name{font-weight:700;font-size:1.1rem;margin-bottom:14px;text-align:center}
+  table{width:100%;border-collapse:collapse}
+  td{padding:12px 6px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:left;font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+  tr.total td{border-bottom:0;font-size:1.15rem;color:var(--pri)}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:10px;text-align:center;font-weight:700;line-height:1.7;display:none}
+  .m1{background:#fff7e6;color:#8a5300}
+  .m2{background:#e8f1ff;color:#174a96}
+  .m3{background:#e7f7ee;color:#11663a}
+  .m0{background:#f1f2f5;color:#454c5c}
+  .oath{text-align:center;line-height:1.9}
+  .oath .ar{font-size:1.15rem;font-weight:700;margin:0 0 6px}
+  .oath .en{direction:ltr;color:var(--muted);font-size:1rem;margin:0 0 20px}
+  .btns{display:flex;flex-direction:column;gap:10px}
+  .btn2{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+  .sec a{display:block;text-decoration:none;text-align:center;padding:12px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;margin-top:10px}
+  .hint{color:var(--muted);font-size:.9rem;margin:14px 0 0;text-align:center}
+  .back{background:none;color:var(--muted);font-weight:400;padding:8px;margin-top:6px;text-decoration:underline}
+  .hide{display:none !important}
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>درجات الأعمال لمقرر هندسة البرمجيات</h1>
+  <p class="sub" id="sub">قبل عرض الدرجات</p>
+  <div class="card oath" id="pOath">
+    <p class="ar">أُقسم بالله أنّي أنهيت الاستبانة</p>
+    <p class="en">I swear by Allah that I have completed the survey</p>
+    <div class="btns">
+      <button type="button" id="yes">نعم، أُقسم بالله أنّي أنهيتها — I swear</button>
+      <button type="button" class="btn2" id="no">لم أُنهِها بعد — Not yet</button>
+    </div>
+  </div>
+  <div class="card sec hide" id="pSec">
+    <p class="ar" style="font-weight:700;text-align:center;margin:0">اختر شعبتك لتعبئة الاستبانة</p>
+    <p class="en" style="direction:ltr;text-align:center;color:var(--muted);margin:4px 0 6px">Choose your section to fill in the survey</p>
+    <a href="https://docs.google.com/forms/d/18XYF-YvkZ2bTyOhDM7pdVpnu5MzzcnVVG5cqr2nZ2DA/viewform" target="_blank" rel="noopener">الشعبة 2483 — Section 2483</a>
+    <a href="https://docs.google.com/forms/d/18XYF-YvkZ2bTyOhDM7pdVpnu5MzzcnVVG5cqr2nZ2DA/viewform" target="_blank" rel="noopener">الشعبة 2484 — Section 2484</a>
+    <p class="hint">بعد إنهاء الاستبانة ارجع لهذه الصفحة واضغط «رجوع» ثم أكّد.</p>
+    <div style="text-align:center"><button type="button" class="back" id="back">رجوع</button></div>
+  </div>
+  <div class="card hide" id="pGrades">
+    <noscript><p style="color:#b42318;text-align:center">يجب تفعيل JavaScript لعرض الدرجات. افتح الملف في متصفح مثل Chrome أو Safari.</p></noscript>
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <label for="sid">الرقم الجامعي</label>
+      <div class="row">
+        <input id="sid" inputmode="numeric" maxlength="12" placeholder="مثال: 451000000" required>
+        <button id="btn" type="submit">عرض</button>
+      </div>
+    </form>
+    <div class="err" id="err"></div>
+    <div id="res">
+      <div class="name" id="nm"></div>
+      <table>
+        <tr><td>درجة الميد تيرم</td><td id="m"></td></tr>
+        <tr><td>درجة الكويز</td><td id="q"></td></tr>
+        <tr><td>درجة المشروع</td><td id="p"></td></tr>
+        <tr class="total"><td>الإجمالي (من 60)</td><td id="t"></td></tr>
+      </table>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+  <p class="foot">البيانات مشفّرة، ولا تُعرض درجات أي طالب إلا برقمه الجامعي.</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var D = {"s": "5d4hKJ3GTHM9hvYPnj7ZlQ==", "i": 100000, "r": {"47764808156f135692969291": "Mfl6Iplw3ZakctRDLTy2+a+g4ufcN3J454iiyZ3Rqq8BWQRKctejo7exTtNVnc1qg8jROmhrPaXmrxaSwyPJQrtiNtslXONsB11pXWVVrfkypHvdMGlbo1gO6/lI87SwgAs60itkjoABfeVneAo8", "d686fe22be96ad79b77b8d77": "eDCtfIt575logJhQdykfAbiC8WDErQk6KflCT6hF7kAZ5YLuI3kS7bJIiTbjxecds6RMp9WfLFRgIp23noxeRO/J4YaVfc0cwK0QGjIWJYd7BkpWx+8xGBzzFUmbbEg6HkIRx786lqvXAEPFpgCAr77B6R9aMzHfQz5d35hY0EAL", "2f4b692763bf42acdb48be53": "lRAN42ARX1gDpL62EWyAVcja1icJ8kInk/gPGDM1SqABQVyWYO9BGPOQSyJsn6cqxjOLTTCLGxmWCyUMm05d+FH4MF71x24wHgsk7WWdryHys17KyMR4IwrfPqAJKUMiw4I+eT0WoiaitT/yBoH6x8kQgThe2q8EGYrqZiQ=", "ca721e351e908ccfe7e366f6": "Iyc10totyyrXqVKat+ndsa0wYisnt8CQne+9smMfr0P+z7tARJWbDN4a5fUOCIf0yjQBrHOaHCaiZ9EkQg8Ku07fvJFLZgGA2JKApB9DZFGrxwDDniLytMEPtqmLmYMQSR3nsqIhJcl1KYyiTi+lGkzoauk+Afs=", "e639d63cca8d9a4c4884498d": "lbpoT+tC3dTKpipksedLStGkpLMX9447d5SZfOSzJTYoKeWNdtEYYjyAO+9oxlMuuqjlQJCD6YhC9YxIonfaYBlXs6ZkKfx/aH1ye3PI5d68HRHJaMXJx6q0aDt4JrE=", "ebb171a83292cbd4ab6920ee": "o91MUbo8taVfxvTTrp2CJd9SDUbp0D1pyNxpZyZIaDS2h2EpakBB7/9zGCkucMMVPP2sS7akGyzURxXW4rG8m6TTKe6OSy1q86AcX3flzyErp+AtUzVTyVCCrbjw7vp/d8HvM+aNXqsSmD75DD1c6b275oJTeLQS5MFpxfNRhDcAk7GLI3V/", "6860f9d071418763f427cf5e": "F91Asc8xMi+FjHDbEyptDBlTDG3KE3NSIiybnT7zBWNFZuODe+nTjbwpUjGJUOuYyPF4hABx6vcQ+IqWtywevzIYYsM90XHWcksm7Xdo0ZdCpOJxFNwRHvCt5nap4mCdvgC+keuEYr/eDqN3aDfievU7y4p/g4JA/1Cieg==", "7ffaf6aec6f76509b635ed4b": "0MOtclQ4FU4LePvckfRebl9f2PacInUHkzFOCfMO4IbfxEaRWEhEEa1z7JdQ49ZKRp/mH4/iFERxR/fp+Z6oJt19PSnR3Qd8hp/ZcjKrnun7PnV0K3dFxSQztkPgu3u+SX7MXP5CK8zHYaRrEj67EhzIu6o8", "e490c45f146921c9d4d71c75": "2EQePVmTRHTn8Tth8C90aoxoL4ivxXhBfsgggl6H8nySBbdW88DnByPZI5SuIia3tqjssfN2bd8gEbKKjn3/Nrj1MOwk+7UjEktchc6wMEYSuuvs0eUZYwehGJowfoyh", "afd07d449fa1649e0cfef400": "xyenbATAbTwfHTHQtVRWfD0m/WTK/29JRLMfT7N8mclDTJaxBw3ZUVXKoGDFXz7XttuWz58vHxFdcJeWVTuxI7s0hWAZbz+SD0wsQbcMWPsQZ6aNVvhItkYmSI2A0RLbDa+ZHiXX9lq5OxrpQzi3HbKEIJ5z6F3G1bFWpMc+91nVPwF43R5G6cKvuUWcDD/NWw==", "596410a6351eabb7b6e2617c": "yV9g4g71LnNXwoOrcFeqRj/cpcZ5BRNnTOhfKm+o9G6NmbQdlR/6o4xChrqPYCq8LIMQh+3N/fCIIEaIEEQqkwBxTkNeNO6WUWpJpde9gr9Ni8TagWmmNARoEKO7QQwbHYEKuDsl2r2etZ9SWgem6CAVao7cGURbMiY=", "0de2bfaca6eeefe4e313b591": "vYUMgJ0GvyHCp7BQkNf2f4Pwm1LjyG8V31tPAkZQ/ZQ86lnYbFE48YBSids2T2rjz59IFN5dTJVoNHH97mbC9v0KL5uw83J147wqKS1J2Uy9J8VT4tOkQeCr6Y+d9FQdkzTRa/vAPffwPtU1P0zAiL8eV1Ljews2Lhcfqup9Kg==", "2d883eeb2edbfc42cf8adeb7": "ovoV1OQw/DmaWQeQgEi8Y/IxGv0tvGiLSB9L/kf8zaPp/N0uz7QS1Cywfkqqji2tDEUEdNdZ9h9nlhFv8b5zjQSdsIS1l7LlGTyHve6mw/s3i51hV3xzk7sVQY24ntsTXLYN57AqfqyOErqR", "d4122e942d6e3eb3208c0e86": "aVqhPCTzl58bwdqU0B1N7MZPrpnxZVKkcars7cxrj7T/JzySQeo7/6zdGd/0xzwZJoWyqSu2Ay/9gBKIMbeRCcPM2MOWzU9IBeIlzF+UeguwCv1LOZTlhPS8AMoHk58Fd85PBmrOAa2r7ulgo3HG1T/r", "1e9e53bdd10fd3551ce7a71d": "kO25Y++vASEFcQWPVtnhMw08VbUEC4tx15dROV+ezT+IRKvgI1q4C1cHYCn9svfkAJcpOs6z/I60RDHABpAWQQhPL2Joe5dnkxZNCopEeErFhNLm+q0/gq1j7sbdF9CHUoS8kA==", "b989edab0e5b6dfe193d9602": "UFYi+vzXLdvZ7TP6TcIKYF/At7nPPgLkzso9Bi+baIGcCEnkMT4djk8U4ySZVURgc/+IQD44yz2Q9Gg5iiHuUU/jGu8mIYlfno2CLsPQkGO9CHJ5qGq9yM0AXNBLKqs9/Ih9HRzNcsIgc7qYghSsosJgbNjCdi+NgBC/yq6xVVFrqeWM7dOo2Q==", "76798d79f6b9aa089825a681": "j20g15JvM8bWCsZP3rBN6tdXZjaMUehy1L3asipa10uAGouA01bgz3zXHJUQRLhXao6h3B85NzdXkcbyLfZpqvWpBQdfAQwAUWSxFqwNMItsS6tVud4aXEaR/Dr4jEbmla8fiAdjKtnTOFhyuAEKtj2juM78CN3l7s07Av/HlmN/5loDN6IEDaPp5BDTwPKZXi5moJPkLuA=", "a01e9bff124bb0bfa0443a9c": "KyXs4vbo5NLO301w9FHJXQXU52oiB4fhKDDqwGVRBvegBf2Ng/4ly4yLC11ujxSOe7DRVsViQwaKeYG6fKYXZNYbE/o+SSowi54c4XJk+r0PR8W7n1LPgT/aNMS68tz6brFUKqCXeFpmXVCUS1ainLX3bWq5trYskTAZXdQVEyKQYg==", "f2960f7a5146ad1aac97883c": "MAwIAq+SBNaPx0CJP4gV9cn0cw/1Je5ZJMP2IKXrY4rZzxAGzA3oEKPlgG6Fr00A9bJtErEtpmUzNQ866bMT8Ky01X/1hpKzhpPOmOQmycPP+1MB5BRAJrujaFA0D1GymkzaiVz8N5ob+ZDhp34SUhNmnBhd9qa5nBNPHtW1zV2gXAHgnUgzYQTxAibdzA==", "a410667171c23db6477104c5": "ke3yVxvuvpaIU/XBt+iNOsSzqzHdvRPlSBWDc9FQH8FS4EzmcNHKJ9XyFuwWPIW2d1eknID9bZ3QX6yzYve367eN4a+1L/JZrku8AUJjK1wbqyDF+lt1Q35F+LlR1p4X78uWk8SFn+OEH4Sd/ufbeNwfR/tJfg==", "37c47aa17a9490e4954196b9": "sj1L4VmztaDYpZZ6etpKHckJ9whybBomXK1EcgELKlN4bJFNkF2j7A/JUfFlTeTCc2Q5y6wEgtH7GiPktiCPjDadC3ZQrAJizdHA7RnwNVgDvZg4oQJFLVmJ5/rHyWhBs3GQQZNWVRr0kxiWEGuWL7Jk6kqvpfubMd2maA==", "1b65f1450653c721f0906828": "IjgakrNbO2b/22c6GZadxG6t/oW+bQguPtV1LFUULdpdulY34llipuGOzd2UgI0aM0BSODNnrBVWI3F6dt/q2i+ZzecOqGJarqz+2T06bMWJcJZF50kuSSMx+CkhDFka/CqWoarSRyh8TtaqkpRyOaIlIw==", "80c55cf7e206154ece37cdc9": "E/ti6s33T3Jza+wCdR7FhXJ+7SLkCF8GUyrheOVyj8M2qdG8BiAnpx68Hz/2Oh+p4ofm3/YxUUdtE8y0lg09loQmznGQVlBfmc1WfJAC2x8mX34cakTy32VjR/Q/gjj4yFmfu+VgYtTX8M2hC+Er7B4sEs/4bOUuU0Fo8XYe", "f235cd2d9a35e64c8937e245": "BXnn6wg8aT2J4+P6bpTiuzGFzRuPYhcXnX1Kf4iFZaBwqiBbAEjuZxlyIUBIX8sujPnejoy/eMDaK6351ymjWgjtZMAIar6u3iLJYvAx6xxoLkKN67RPVHXKSlgnRy+2oyJ1/C8motk+AFGOOESaYHJYTivgk4hYbMIGM+JMqKMHE3v/C5dlKzqBNw==", "d1eab507010bf3215785cd6e": "gN8DEMrgAp5doc/BoBb9+CkY6UuxgRMBp+5hQOsS9+9pPyreghiUZRvHsDjZfC5LXwdt+Olm34MZLxeFG4JfwWLvun2oiJnWuJ/WDPA+2JwvlCg6A1K/BOE6QYWXCzdU31xFP0GvQ8sihmdCftyu", "c49f4abf2a3a9a973f1b2f5c": "aUnc874i3be2c2r25AZ+PsnsJgd5qQnx4BTWbL0E7m41jX+8TLFn7f0JP1zpIQuMAZnhFal2sLhOiNNNrPvoWerrytGOcIhqWEjic3/VqHLIZqY2Hv4K9UGjNLcJSEP1AYIoPrTg3f3ymm914UoUBTCoqib8eAAhTMQ=", "681602cc5481b25c73165e30": "txOjaGk2splMdkbhNLCf+BQtF5gqqmn5iJrGYD9L2oeVcdttb4X4M6s7TcyxGDAQWcdsgC28LYVOAXtJTFtnVa9LFgESTF04AhW73dxSDX3M5wSabIMHAZU6M5QSGOuGoDIEFxSaWOm3tCGSaN+DBkNRJ1fGDyz09h1WQbXqFkNZ08c=", "3592bfbf994550147be9fca2": "KIzzK1EivsH5EcGN09BAEXz2JmgqYGL4zv6krTRPCdIcfl/3j43hF+8Tk/WE4dg4qPXlU++0upl/b9aWQ1klZcje3Xo2iI3Z/HdixJxoyQQVldqJAPzr2IvRdXa+SZ86HH4QQEu1N+UKWgVTPaTOLIflvf/0Dv5Jjw==", "a1e61c3454813233b608c2b7": "2WIykEhLEA+jYah6D68ncnnDzsC687nMm2rXRArNBOkw3my6x8lsfA+VntY4lUh0dxVR3ldVBtAYiJBxVAmYIlDMh6OHL7MR+rNg+ghkTlEaqnQ6ul/OC8T4lLyra/Ugj5EY+YVKbg6ZFbGFfEn7iMsqqOgTqNdob3IcaSuZ", "cff429601175f0eaac0bb68d": "dvPHlY/3ctTPvDe/ouhjyAns05Tnls1pLmy3pVyHw8vkMRfq0NePBJeHfSPxjCwgTRZRuBeptDmdY/AocDYiLA4H1cWjB5RvzUNprRbgXKnYIJ6f+xxWPoGrJupV8W4odUuDciKjugVHjJyy+lGQj6xfyQZ8lS6ZBzUv7d/cjqgkK1k2082nVQ==", "bb5e381cf13a63a538ec9686": "qLyeK8CdrbJQ6vnnoBKb4lhY48iPaOinKifbF+aULQGyl+WUkXmlfmbLdJ3XK+voH5ZI+6cUyTi1sbulNOV/B7U8uV/c0QsATHG5+pPCgV7uZH/S5cjK3EU49m/X74zRHsjwiSSxum8AfJHU8mJ8EPTj0g2Jal8gFMH6COJv9woR/eV8IC65nulFZc0NY3BKG6OygCdY2cP+0jiTHmw=", "df534f3518386dcb3da11dbc": "HG1WNXqv1AZtiKxWseN7OcRKENmx7FKby2lx3XvVJKPTjrBt3qyAUQKXizpCwHJvcCZQ+Kn1gz3zWTCFvkJTP44PaVvIJe4KnDTtnhB61BKW2gnPHtNusqPa6Jp3ey2zODS6iSxlWLiaFIunpIOLMDFod2VVMBctWX8=", "a892957eb320861ead0c87f4": "dlGgRtVOVyzYISa0kff/FI49SjIQr3A6RPVsA05O0D1w2aD9/51CFLDanXhpLeMxuQPFOgVll6cbV+eSXTqbOg9CdXl1G5UA74Kyra93aQneyO8vrHKS5SlfBxU8w74LLhXjiWtX0Zm4T1PxNxzb15tHI5u4jk224RaemNFTnP467vlF4KY=", "cd8a6fe61e7a9895570cd431": "N2JC5ys7Sq+FfuxWwBFw94/8gsbexwDKklXR1cWOtImV78Pyv6l6zsnzWSfi36tW5tN1G03ssVoAe63//dlJ0Ptmuo8AlvAIouLnV54EKQUdcPNc0yn+yx+CbQZOsnD5w/NZSr7xSF7ITn9p4n0U56mlscU=", "ccf0e441844315bbcd997928": "uJ09GOtnBr6/IJ6S5ouHIbqaKhyTeE8X4SI6yTy1OyknU2dnN4I64zJ0aeoc8ohjCYf1XJt9KIE8Ebbho6Sf+xF+yFz6LzeV0QMf3jMO9BpmArOH4zLSK4GEFuw5rQqTYM+tjYtOuJRjTNuaIjcD1NyxwVta", "af2cabfbe632e0b1939d90d5": "O66bpQEiVvmbUZxhW7545cS9IJHLnp2LvhT/bFfHXsoCHYvVnDuyASRpd+AYyM9oRr2GXenf2w45w+nbHWn7H/54gYSNMIFK4dTzVjnECNEOwAWJM+OX7IBg5uHKOeySJ5eJ7PFmvQbctaE8Up3iz48=", "38272d0cc72c3909c00d5227": "RsHQcJ5LwRwEMm6cqG7IEccdChRWU7Jt5G7K3EhqhHveYA1jgGKlvRHU8XXZbbTI7K0pn0DxUv1afaVPSWnOWf3ZoQ65VxGlQ4gD5XBlLxTQhR0wC/eGGh35fUsv7tvHMRi11eav7COO", "07f8ae73d319664e5b844a39": "0S2YCsfVwuLI9nesBdp5NyFeL1aBgSHM/BFwTWNOiJszbrxfm7q70k3Hw1V8ODN/cSXRNa1riixU0UMyM+ZQeOYUSGmYnXyTBKGARPcUtTnWyDLINZgzQEno5v9iqNqyuQICNzQ+", "904e8b13c5202baf6d14aeef": "gHY+M++sbswdUiTG3argj/j1nEetNf69A/tzYdCLD5GuJyRAGef/93hYqTcjs+OnKcCEdpwtO3ntadahLp8D3v8W/pRTMcgdNm9+QZVBI3o5OivRt6QER3VAn/RML6Ey/LjmGH/rKVUrAN5XrhN0hcUaE0kKQw==", "75b6d2bb9f68c776c870d458": "M/GLRMWn/Fy8tYFTf8b4iC5CZGfi+eqS/XyRjJWGk8o4dPbitCZx/HhB/dmQir3ZB2G8N8zP2Iotzd3H/qMGWidkRCQMCFxd3VzosKlf0pSKlddTPTZUuar0VzV33FvMLeT4r82kx4kDCY1U0TAjPzOklzIAwDv86W/4XmydI/4dXAOwBOx4xoCeA18=", "7edc993b2ee4940c87f4a193": "ZoCq5dF5BeMKeCZlRPU3iLnVOIn9S744plW4fZOJef+mDuUDeazyFffw+++ze7sn3TvCm25w8DFm3I0bUxJws5fSxVN8iu93c8m+EfrOZbPHOf9E8ZTV+dQ4NjPCy6rab9n9cejZqvzN6e4ZSnDRJ9pxDA==", "da73dd65ae7e2d2a5e4c4868": "sT9q3uLntQGytCRMmiDOTW+XYs1rG0hnyXv1rNzTw+LTyuA81NyICZvtnANXuUZ3usslXYJ3mkqLdQWANChe+SxM67TGNQfsstpdP6LFs24lyD3VGMfO9fZseXEfO31Zwkz9OFAXD71gopaRdcKPO5cjWK5OmLYCHCywa2IN4fR61Og/wG8=", "8801c320e33c74ec68627639": "+RroZTu/PugGkbhbjPY+iu5C0zc93lGcJKsAjdStCDXrUz9iRgA9FPsa6menhdyfNuzAnkPbBA2PoFFQx2iDBEXR2jPV01Gz1CER4jhG5wsghKol6t+L1Mpq9vQIzVL+26z5JzhyClqttgLx73lMoBufrgc683Bv1Bvl3k+nVLNzexUuCqv01p0=", "cb3ea34808a2cd14c616f959": "bHeoABwMLlf+OF6LkJXKQgN3WtDdBCAp+4IuDtClYFr/ja5MIvZjKh+enuRSTZiRl6p2PSNkETpwBb6QJgUivfnzKYluMOUks+nSeJfpa2++SLNwzYPYzWyf4TKvvSHLh4AMtVcTMITjCjw7FSL716od0SkNwNZN", "3d5dcc718ec00d2bbe0346e3": "A/1cGQBAMFTvMn7obJ3UTy7tODbQ2OZrTdOC2DaSj1kqN194/HuBRQSkLfv5D9PIm4rU7y03rKlNrsxy3ngXNtFNJlNy2aD075j3pdS1rrL4g0jdkonWva6Tx8nuLzXbjlI3g1O1TZNQoRL6+16P/8RU", "f12cde1e528eeee282a6fa6a": "HBjwgL1FjpbSWGxanXxH7l2Cq55VQ3E1RanKt93FKhBgjxosqnipQjfF0ms2xJTdeP4YzfjyN5KL2tVriAGNG2bfwBjqxYbbP1QIGt7RZ1gx53Qaj8AvpeGh0O8sWNOxzlSxwCCqo6M0GNwRTC3UcbGXMDfIBWo7+wVAFjP+tQ==", "e8b0d53823fa23906dc6174a": "PgJokiZZXGpAVYHxvJMu/uAh3c6jzKoLQXZ5ELuq3wzgqUPzqdyU08Yhv5bWY8MRmKDI76B1VKQXjacCjpFEOC/WG505105KQiaM1Qi7aohm9N03nZtBpO3cRI0AqlILTRoc8/aXXsXD35wNVZvhm6ZWvAzf8UvdPnyrqakXdjkS/3I=", "7fc05f4c341d454c79c2ef7f": "PqX7SU3el9havcxGdo4dV3PVYK6pJOVnkTIs5jOAPE2uQP1wDGtbq6kVKKHStw+b1mi+FZijRiaEXkdirpsenSX4i7d5eaieaww3uNjHht20OWa8RlwpLW+IfYgjUcW8zy0ZjhEM", "c293d4afab609fa3ee072220": "M96bNdzFl4TEAfNA3AeKUnLbdK2+Ci4Va38WhB/gej/kT6+EyE2vXPjo9jBhPFkI/NlNnkCTsGq+czikxx7HhyHo/uj2343hcUOyZSy5gsSnhu+x+lz/HGt6rfG+uxdjJpkqy2USgB5+CsLqL8Vx", "324da9afcf68a27fc8c8b642": "CdcpD5hMmG8OeXWLgMiY1Q00yLjWGCOcQc7rBmVx+CA/hnQwG9DS6bziabe7oJThjibeEWsXO3X4KUXOg3+/9zluzx7LRfr5/vIPCfCG+GnnaM4XRuZkLOjPRelzheEW0xFpImI5KxnPEw==", "99a8a98f7e20acc307c0c713": "oNjKYkwNJbtjRgKd8mx+3sAdLmCPUTjTK52b3RpXwi7+ZDJDboQM4MFX951kyCYS1DrAuwGNb2Ns+3fH2tcEV2PyigG+aTP8ZOiLauDkVgy3Tmmi7QPmXxV50E7bmnLG5ZQKyw/FDa5L3O3vGP4XdhEI4V857ljj+qqVoe9ZGpJjIen++1rwbP0z2Mc=", "b7cd94f8cf890883019869dd": "AZ19sOCC60ETfc4K+vU9hhyAsjCukr/YFb6djmCMVWVWwKRsncIvvM4eQJwwuDA7WOslF5yamETgVxa/FiH3AgQ/4/4XBjUHbW3NS8IvZFjtywOl8JOtwf8T+hTdhwKI7l/cIIFhohvnQDxW8YgNoDny2J0r826nlEbhSTCCNCmmLRo/eeTh05BNgpmKtMc=", "880dceba24e15f928b90fecc": "+Aj+IQ1p+Ba9XlNvRBhtwYJuVdILrT5qCkwGhldgydfcQDxJlgMFIZnPGwtWTQQRPQJPIlhB8EamxHBYAsvRxKFq4IUoVmtLKwd+S21QC8dufG90Ip1n4nwH7r2UWVomlt/LVs9reidtjXN9aT7U", "973c68406b3a3efa297a1623": "vdEo/rb9xGSsXiM9uTm3jY8VnOBhXt1Ww5XPY9/MQYeDXsvll9KXxyes2qWW6PUq23neK/jvcDHaVUHEKVb33Fh9BjAb2kXqXNMKOiSQ8lNXFZKuOgmC8vRi6ZEpuI9qwATq8HMZpC1CNGr3Ekv9VFFXYYuCaRU=", "f7aceff43433baa1c31562d9": "DFmReKpOXuOV/qCwyyTKng/RsXeRtzse7H64qDNnmuQGFFUkfoV58kYuPnju3vOj/S0AlKcRgw/a+gsJIf0LZP78XrvJDVfcvtHFOXv+88zSPXbrNedGzVJEMWQMQFDGTTWO3vJBEVPfXySCBww0fPOkEg==", "2c4038939162d94e1312f501": "TGOEpG2rqn54knmwXmB87pAC9wkFE5qsbWtdB7FhXp6rbJ9onUT3+/tGVHWPguoJeMPnVtcZCpET6AUljJtQ+sRk8CEJKjLg+nWgzIhwuCQddlJbBVNppiTF3enQ7b8079lic8uJmHKu0+zDFB9HB8FoKJarD6nAnrmUkPYOnrT0CNs/ag==", "182caed879dc38c1376245fc": "cDQGjbfUe4CWa1mvbL1CTVbLoCsesjVZfG4KCnhO1NSKOU/HgHxxBr/ZTYvband7qlbLvbO6zv4xZ5b2IojYlu4R1QPYklOiKNoAU0j4oYawjVJ9eAIIT+H1cnQ/GrZxjBljusuyOiMxBWNp05V1hEn+9HoCO2Vcnp/9XX5zd2zmGWJh5k9b1w==", "13f76836f6be3c52a1b438e9": "a55ZFrqsKM6Eb0xKzjl9To6eNptWWO1sl7ly+KNvTJa86fH0XFdMWGPP0xX0GjwDVcUfHjOb7B9uT942fqUPXZtS3CdOzOVvhWWfSG3vFhvnH1hJhr2pUZ/WMzwXzXn4uLWasqibrk+TnLSg1UO+WKvhiM/m/MI4pJgV26xiAxjH3Sdt6baSeCvCnONusoFwqyzevBL0ID9H2W9Qpis+bUB78G5q2jW4ll1sCO4=", "ba85af261854933fb736fdd4": "oZIXRqipHzqLirF9lp/OXLYtVFtObpIvnT6Bh9pwTtXcDnbocpns+4FuppZyEgXHmvNBtIQPCxMrSj/ibU4n8AIq9TJyGDgg6+hJJLeC21Yz/271FIMT56fBQZffpwApCfbKtXt4/jLCTDbFs97WMPY=", "677755bdfd09ed04b016d7d8": "XVc1chipH+eCHOK1DwBd3u/iHPArt29WhPkTyk73AjNhnn2kWXjF7Rk+vK1i1qRseTtpZWvY1ZbdApCN/g7iC0LdKXASABZ7RN1lQugfs8R10PXSO/JyRWMRq29L7MmqLZSC+PwVrIgE03Ya5benNAVVVqTAs7psGazh", "c2899c1c3d2ac17e29236b81": "A+6sgstgNOeBVa0x8sO74WN456hQ+hFH8jqxhz4Yf6ARe/hAolL5biNpgyiBOIi7nrYdiKjsZ+m+3Xj9HZJqDdCwfoxq2F7kE9sTL9gOGnbfaUnggX0vVTZ8IXhJjaXKQcQ6OOvmddbgrJLdpCiAlqpxD3Z714iA39TsavNehJSrkmhggPE=", "ebde6b2854baf63f5aa74116": "ThtsrMfq3wdsN7VQHP7yGBAjm0Irz0+Twthg/QhtPSO+w6h4FfAdPaGCN3gJD4sNvvwO1ykYeoiMDVgLk8JWcMKSMvXQfCBAXorU1sLn9Zye3CKd9gLrbQVKR36hrLti11tamPHinI8K/QfYhRs=", "996504433439a73138689557": "L0axWz8jfz++yOxoxdt4kkDcze07Zu4rV707HLDG4Sm6Eb6rR0Vb7YqgpPi+p4WXlL5rcNyL49NGT4cy8j6HbyEgsz6WoJOxRkSmkLXD1HtvHFT1w4ZX208Bthiuln9NaJ3EOG4p2JYkojVL", "3af7eb666a329322e9e97a8c": "rgbUD8NB0/3dcfwhWFmyMqgJAFMZZ5NFna1Nv6BZji8TnLtjg0TYDMo54x9FtOzQiz2hY3gYbRDBRfMBaJkFkOwH8uBKxFxxWjPP4emGeKhDUl5zH2Z0LvpDWiDxrquL549rpk0AJwY4eFk=", "8c9ca2d70a561afba24635d9": "BkA28y1Nm68WJN5r9wpuD3ido0PdC9q4WXwmTcyDz5LlnYxzb9JTqhXxVshDkT7VySRlXMYeE7LpucRePJTg7thBQYvnXmDItZSmbkg/25VttMnYh31pIIecyv7uY/+iRCqIqch4M401MHpIuYEOjWJ0YthhHczqisooUj6ZeWGCY6EEvKg=", "53cd8f723427684d2a8426e2": "D9fGerkJXYl8N9wiSxbdGGdKGTSvKbX0KdkmhDj6h+HQxl0LSYWWhU67+Twz81zCA1mX1RfZhfHJOgfsZVNKqH0WAke0sxli6k2bC6+DXF/uydrD6V/oVJ30L1C02gL/SqRCMfFolLDqadMRPuMSq8gj5nYxcyVKBPQj/j5jDnKbJCe7zfH+/68LyzmNtQ==", "52ce1e1c2b0bf02e2ef727ec": "w0AvrjwdwgmCwkUJIVZom3hi7KbN9B+fOjJbsjotRHBMIydT5B02X1ZQPc+Yhji18n9SWCtrz53M/ko+yyF5jv9hAOYXkTA6G9io+PU4jGaP7m71EtXiA3qezbQBqjHWf3UuNAtY", "2991690be47fda00eae8daf6": "7NC7LGPYwk4GiT0N+yhW9IBraSeQNL3us4LzxBdapzMN3O9L92zt88JTE5kHhpN9nzNlixbfRQ5wxLFRebDNRwohkl+oMA/DB/Q9gJzUzw/S48rDofV5TPl9zOtQF4PsDslwq2h7SFfxlISKmqMLckDLQubbSdyWoNe0d0JrdmETaS1Uh+khqBiNyIIsSdTx1AzJHv1fLpCGaw==", "33e1144676037eecfe57da2a": "lPMCcCbowMm6ejv179uj1oAWzdTcLavfHHHMckQqmyKHxEShTxD862fHW53+6q2wmLWNqbrzTt6EKBZ+8gab2gvg6xStImpYhDGYHTMEBc5R32HObU1txiqj4jHMfF8=", "6b3d31246cecf0fcc96018cb": "QvHDHcClN05Kej3hnT59NBrUN4UplyrWF8HvITaL3QBxrXDUPFfI21PL7635a49K3JdSS37GGVgYZE82/1h794K3Uxlt5YIuBqZlz9QQv7pzPDJ5BVOVNcEawWBU2cU90cmVSFtGx9s1xGJ5AnKQAn2EWtevrGHQpQ86DlqBrGgei/tgZEXuGruIeBvigQ==", "5c2e7affc824b00c7fde74b0": "0b61KeuyAuz3LJWD6QIzaffZfMEpxPZfzXMCjcFo31r9Jw81c924DrMQcLmwDejq7Pod3fpAJb9kO/26kxzsXiv4zYzgAvIBZ7CE/rrjDPK+12SBr8zdVbc32geVIeRyWQM+P/4UTmr0FWgjWcOWLUi8Iz1Fuhl7", "d8381727dd669853a684f795": "RF3A46QC4kxtqJfZzuiTmSgZZj+ZLqzABuc63E+qv+mK7rLVQQXuHsBW19Wdm4L1UHs3jOPKBJTF8gZBd1i3UzzEomZBfMd/UHPG5UIM74d2QkXnYALu6OaZitI+64QzefDN9wSHhmLSuVrTnCDYUUjcCM9kChJvvrVoML5V/m2WALcSiBd6zdngCLk7", "b3dac23f84f02f5fbbd55aee": "04qa83W+6G7WVvgzBRpD/AjwsjbVwkaY8uxN0mdjpTv+042RIKxzba9ou3fd8lZnQSymvAWDj6xdzJWkRii86lmzEjepmKaeS4gyGWQ6WdPl5l23Ne0Vj9jDMe0ewYlGTkiyPIW7tWSOOpZTofgKcK6eVc/R39Iv05P3HdV4lhRI23I=", "b09f6c4311b443dadc6f1f52": "Q+vvW873wEf+bPZHxAhzqgZ3Cp3c10KtA+BbO6XOCGILs6sUS4dRDpm8gcM4TU4GWf+FTF+jOE0N4qrU1pR6ldlmiEcdbOJOGODJkJpYpStScEyxMLgG0Ns7xTrj3CNEjDYEBZSPAnheOM7/ba7PRhQZi0LoH0RoVoT08BN/SUKmWh9PkC9qJoM=", "87a9c57ef515279ae20214db": "yuLsZL+EonK4zQm3theXC312UiZiEjN/E77ohVQjnr+jFKqyw6LDKQtCFPdf90PDK1wlTQ/uiBogMsJ3fHP4Qk6apimqgtvXdK8VRsd15Sf7tctwzLSEYauOKLjmvzJOdjz7a2GNj3Z16ARatwAmhsaOCeWLTRDMH7sdIi4yGl3YHifbSyjz7zsyvKxlbto=", "f2ad03e899897f58fe25c12c": "Z1X7ebgTZrjof86mjd1GZ5EJ13lFbcxgUCLtRM9Lre5vLAOoT0ukzdv7fWMy0DSES7/uTgC6NKSleIeNW+k6xXNHo32SpBDY1iZP0SkNRVoI7WUUe1Vnr/rKJfKYkW1GIlOlpLqwA9e7IN4kk2O1qtcZk3998+UKoTa49Krd3Sy0nz+XTIryXJlGbkMLY7Qx/ZKargfDiZ8oKo0f", "bab51f841eddb246e3135e8a": "MDszH2DB/6QE2hfNPtHOSXFAgXgqtgbdtYlxjU30N3Q0syxnjGHZbFTNaXhE+GM1n/JDx9jTLcsMyK6Jvcw17qX1ntpzoDp4h4KR74yzAP0nH1bN1DO8Tj3KHlt8H1UC0Ahe36/Vwpk6a+Jp", "1a12721ae36373414698bdcc": "936GSBL5rr/qkcr0U+TxFtIdVARR+xLL+5FM+GgV+VggeLpQuUEXY49cfsHNEKmfsAWSXrDuhHhre69H2lWc1eKJ/sGt206NGAUhmz0zSdKzYHUIhDC79ViVqiXGDlDVYzpcS/+7MFBWv8c27Ma8/ZJ7AXaFuY3BbMlb/lZO3MCBOkjRGXSsopXeUhoMeHAvVFo=", "15818d650ae331293ae0d176": "2BN9G8/OvJGPzp32TfpELkoTDvBnayCWFG7t6vKZgVGAnNATMuvLhtQFgDGvvWXf8bbLfuNlDMszR7xsqcBnAEeKmBj4of2dxOZI8L5cOlTswEQOhWLiXK4r/X2++48mVhjWrVdsg0fHqDZzto4AtQ++pkp+HpGowQUY2XAzyy4=", "56da8820dfc4d9c169f2ed2a": "NAV/a5NH53nuqg4WZ5gCt3PF2RNZGk8Anxw1jbmUOVpLTeQv9HVhRwd1wNsJwZxNDyn0dtXCv9JaGiunhaWU3NwzojISHLWEQNMQFy9QeKM67OwuxJ2jRmGZoLlUwGTrwxsBA6Fa", "62df712c569c69373834a097": "d5ZhU5754awS1/5lFTRhNIFOp2XWm0iDxS9ofqn8Oo0Q57Q6wukDw59yFwDmQrprGtMX5XCG7iMqsYJyqYp/7D2jtRHNZNxhN53M6QIKdk+4p8gvHmXFSHQvfuf6lzxlufwvplhRONOQO4p6ERlO6b3mB8d7YJKqi2na9IORSugV7QaXng==", "1f299b11befc1909ed514f16": "GlADYmzW02Yc4OsaOJt41MGuVzrABFZuWXcz+a10kV+DifzXnIk65tYklNWe04ThNFVsXOuNACZukp0LCcoQEqQvLkoblSKTbFU9PXRi3cBhDJb54rqXLrqsEsHXnFPl3F8URW233UMD+/TgMZ784fP7SSH+j5ffQqOQey3ejQ==", "49ff837358945dd81b5998d1": "qMHEqD8Rvkq5c9VDhKrwqPO4SET+PkQZ5AsmW+Udsl7JNk4oUOleFOvkowVKJq5OGLS6Vcf8pRrsr6coecCQ5ZDyKCk27T15wWern8+Y/yWufD2dZ9DRAMUF+WmQeFs6q71B9TSKCnN4an1Mp/+x", "c270d34d814081cab3bf8590": "HzgCB3WEGWZ5WEMBIRassds1o3aw/hMhzNUfbWTJmYUwJS3C+eWS9N9MKGGk8S36xOvodZnXy/mnK2fPp+QgWKm5KSdJGFocFNuKwWSRbl4FzY/nvZ5LxLm/4MkSBZi5Gck=", "895080c62dd39bde4b29706a": "EfM7BTve/ItMp66ocSoRyWDVZpvZ/ys8RYsMKA4cq8vChq7LnLGWvL+DTxjKpVkcqjcwSMO1yWrITytRrm71+60q2lsjCjWYnGnMS6mS1rVEN+k2UyxOZOH3JRlbYhlWzVBN87nHTLniYiYrrwNcF58727ycWxBLkGSz6TQNN2sQ"}};
+  var $ = function(id){return document.getElementById(id);};
+  var b64 = function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
+  var hex = function(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');};
+  var toLatin = function(s){return s.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/\s+/g,'');};
+  var tries = 0, lockUntil = 0;
+
+  document.addEventListener('contextmenu', function(e){e.preventDefault();});
+  document.addEventListener('keydown', function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12' || (e.ctrlKey&&(k==='u'||k==='s'||k==='p')) || (e.ctrlKey&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))) e.preventDefault();
+  });
+
+  // ---- SHA-256 (pure JS, used when crypto.subtle is unavailable) ----
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var W=new Int32Array(64);
+  function sha256(m){
+    var l=m.length, n=((l+9+63)>>6)<<6, b=new Uint8Array(n); b.set(m); b[l]=0x80;
+    var bl=l*8; b[n-4]=bl>>>24; b[n-3]=bl>>>16; b[n-2]=bl>>>8; b[n-1]=bl; b[n-5]=(l/0x20000000)|0;
+    var h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    for(var o=0;o<n;o+=64){
+      for(var i=0;i<16;i++) W[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+      for(i=16;i<64;i++){var x=W[i-15],y=W[i-2];
+        W[i]=(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+W[i-16]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10))+W[i-7]|0;}
+      var a=h0,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7,bb=h1;
+      for(i=0;i<64;i++){
+        var t1=h+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&f)^(~e&g))+K[i]+W[i]|0;
+        var t2=(((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&bb)^(a&c)^(bb&c))|0;
+        h=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0;}
+      h0=h0+a|0;h1=h1+bb|0;h2=h2+c|0;h3=h3+d|0;h4=h4+e|0;h5=h5+f|0;h6=h6+g|0;h7=h7+h|0;
+    }
+    var r=new Uint8Array(32),hs=[h0,h1,h2,h3,h4,h5,h6,h7];
+    for(i=0;i<8;i++){r[4*i]=hs[i]>>>24;r[4*i+1]=hs[i]>>>16;r[4*i+2]=hs[i]>>>8;r[4*i+3]=hs[i];}
+    return r;
+  }
+  function cat(){var n=0,i;for(i=0;i<arguments.length;i++)n+=arguments[i].length;var r=new Uint8Array(n),o=0;for(i=0;i<arguments.length;i++){r.set(arguments[i],o);o+=arguments[i].length;}return r;}
+  function hmac(k,m){
+    if(k.length>64)k=sha256(k); var ip=new Uint8Array(64),op=new Uint8Array(64);
+    for(var i=0;i<64;i++){var v=i<k.length?k[i]:0;ip[i]=v^0x36;op[i]=v^0x5c;}
+    return sha256(cat(op,sha256(cat(ip,m))));
+  }
+  function pbkdf2JS(pw,salt,iter,len){
+    var out=new Uint8Array(len),blk=1,pos=0;
+    while(pos<len){
+      var u=hmac(pw,cat(salt,new Uint8Array([0,0,0,blk]))),t=u.slice();
+      for(var j=1;j<iter;j++){u=hmac(pw,u);for(var q=0;q<32;q++)t[q]^=u[q];}
+      out.set(t.slice(0,Math.min(32,len-pos)),pos);pos+=32;blk++;
+    }
+    return out;
+  }
+  async function derive(id){
+    var pw=new TextEncoder().encode(id), salt=b64(D.s);
+    try{
+      if(window.crypto&&crypto.subtle){
+        var base=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);
+        return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:D.i},base,512));
+      }
+    }catch(e){}
+    await new Promise(function(r){setTimeout(r,30);});
+    return pbkdf2JS(pw,salt,D.i,64);
+  }
+  async function lookup(id){
+    var bits=await derive(id);
+    var look=hex(sha256(bits.slice(32))).slice(0,24);
+    var rec=D.r[look];
+    if(!rec) return null;
+    var raw=b64(rec), key=bits.slice(0,32), iv=raw.slice(0,12), ct=raw.slice(12), pt=new Uint8Array(ct.length);
+    for(var c=0,p=0;p<ct.length;c++){
+      var ks=sha256(cat(key,iv,new Uint8Array([c>>>24,c>>>16,c>>>8,c])));
+      for(var i=0;i<32&&p<ct.length;i++,p++) pt[p]=ct[p]^ks[i];
+    }
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  function message(t){
+    if(t===null) return null;
+    if(t>55) return ['m3','مبروك! أنت في الطريق الجميل المعتاد، وفالك الـ A+ 🌟'];
+    if(t>50) return ['m2','بطل! فالك A 💪'];
+    if(t>45) return ['m1','شُدّ حيلك، الأمور طيبة بإذن الله 👍'];
+    return ['m0','لا يزال أمامك الاختبار النهائي، اجتهد وبإذن الله تتحسن النتيجة.'];
+  }
+
+  var show=function(id){['pOath','pSec','pGrades'].forEach(function(x){$(x).classList.toggle('hide',x!==id);});};
+  $('yes').addEventListener('click',function(){show('pGrades');$('sub').textContent='أدخل رقمك الجامعي لعرض درجاتك';$('sid').focus();});
+  $('no').addEventListener('click',function(){show('pSec');});
+  $('back').addEventListener('click',function(){show('pOath');});
+
+  $('f').addEventListener('submit', async function(e){
+    e.preventDefault();
+    $('err').textContent=''; $('res').style.display='none';
+    if(Date.now()<lockUntil){ $('err').textContent='محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً.'; return; }
+    var id = toLatin($('sid').value);
+    if(!/^\d{6,12}$/.test(id)){ $('err').textContent='الرجاء إدخال رقم جامعي صحيح (أرقام فقط).'; return; }
+    $('btn').disabled=true; $('btn').textContent='...';
+    try{
+      var r = await lookup(id);
+      if(!r){
+        tries++; if(tries>=5){ lockUntil=Date.now()+30000; tries=0; }
+        $('err').textContent='الرقم الجامعي غير موجود. تأكد منه وحاول مرة أخرى.';
+        return;
+      }
+      tries=0;
+      $('nm').textContent=r.n; $('m').textContent=r.m; $('q').textContent=r.q; $('p').textContent=r.p; $('t').textContent=r.t;
+      var mm = message(r.tv), box=$('msg');
+      if(mm){ box.className='msg '+mm[0]; box.textContent=mm[1]; box.style.display='block'; } else box.style.display='none';
+      $('res').style.display='block';
+    }catch(ex){ $('err').textContent='حدث خطأ، حاول مرة أخرى.'; }
+    finally{ $('btn').disabled=false; $('btn').textContent='عرض'; }
+  });
+})();
+</script>
+</body>
+</html>
